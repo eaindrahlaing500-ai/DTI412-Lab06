@@ -39,4 +39,4 @@ Example POST body:
  "start_date": "2027-01-10", "end_date": "2027-05-30"}
 ```
 
-Screenshots and the lab report are in [`docs/`](docs/).
+Screenshots, logs (`docs/logs/`) and the lab report are in [`docs/`](docs/).

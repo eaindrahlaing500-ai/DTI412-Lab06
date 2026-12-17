@@ -1,0 +1,150 @@
+> GET /api/v1/internships/
+< HTTP 200 OK
+[
+  {
+    "id": 2,
+    "student": {
+      "id": 1,
+      "username": "student1",
+      "email": "student1@example.com",
+      "role": "STUDENT"
+    },
+    "student_username": "student1",
+    "company_name": "SCB TechX",
+    "position": "Data Engineer Intern",
+    "start_date": "2027-02-01",
+    "end_date": "2027-06-15",
+    "status": "PENDING",
+    "created_at": "2026-12-17T15:26:14.476563Z"
+  }
+]
+
+> POST /api/v1/internships/
+{
+  "company_name": "Agoda Services",
+  "position": "Backend Developer Intern",
+  "start_date": "2027-01-10",
+  "end_date": "2027-05-30"
+}
+< HTTP 201 Created
+{
+  "id": 3,
+  "student": {
+    "id": 1,
+    "username": "student1",
+    "email": "student1@example.com",
+    "role": "STUDENT"
+  },
+  "student_username": "student1",
+  "company_name": "Agoda Services",
+  "position": "Backend Developer Intern",
+  "start_date": "2027-01-10",
+  "end_date": "2027-05-30",
+  "status": "PENDING",
+  "created_at": "2026-12-17T15:26:29.908938Z"
+}
+
+> GET /api/v1/internships/3/
+< HTTP 200 OK
+{
+  "id": 3,
+  "student": {
+    "id": 1,
+    "username": "student1",
+    "email": "student1@example.com",
+    "role": "STUDENT"
+  },
+  "student_username": "student1",
+  "company_name": "Agoda Services",
+  "position": "Backend Developer Intern",
+  "start_date": "2027-01-10",
+  "end_date": "2027-05-30",
+  "status": "PENDING",
+  "created_at": "2026-12-17T15:26:29.908938Z"
+}
+
+> PUT /api/v1/internships/3/
+{
+  "company_name": "Agoda Services (Bangkok)",
+  "position": "Senior Backend Intern",
+  "start_date": "2027-01-10",
+  "end_date": "2027-05-30"
+}
+< HTTP 200 OK
+{
+  "id": 3,
+  "student": {
+    "id": 1,
+    "username": "student1",
+    "email": "student1@example.com",
+    "role": "STUDENT"
+  },
+  "student_username": "student1",
+  "company_name": "Agoda Services (Bangkok)",
+  "position": "Senior Backend Intern",
+  "start_date": "2027-01-10",
+  "end_date": "2027-05-30",
+  "status": "PENDING",
+  "created_at": "2026-12-17T15:26:29.908938Z"
+}
+
+> POST /api/v1/internships/
+{
+  "company_name": "Bad Dates Co",
+  "position": "Intern",
+  "start_date": "2027-06-01",
+  "end_date": "2027-01-01"
+}
+< HTTP 400 Bad Request
+{
+  "end_date": [
+    "end_date must be later than start_date."
+  ]
+}
+
+> GET /api/v1/internships/?status=PENDING
+< HTTP 200 OK
+[
+  {
+    "id": 2,
+    "student": {
+      "id": 1,
+      "username": "student1",
+      "email": "student1@example.com",
+      "role": "STUDENT"
+    },
+    "student_username": "student1",
+    "company_name": "SCB TechX",
+    "position": "Data Engineer Intern",
+    "start_date": "2027-02-01",
+    "end_date": "2027-06-15",
+    "status": "PENDING",
+    "created_at": "2026-12-17T15:26:14.476563Z"
+  },
+  {
+    "id": 3,
+    "student": {
+      "id": 1,
+      "username": "student1",
+      "email": "student1@example.com",
+      "role": "STUDENT"
+    },
+    "student_username": "student1",
+    "company_name": "Agoda Services (Bangkok)",
+    "position": "Senior Backend Intern",
+    "start_date": "2027-01-10",
+    "end_date": "2027-05-30",
+    "status": "PENDING",
+    "created_at": "2026-12-17T15:26:29.908938Z"
+  }
+]
+
+> DELETE /api/v1/internships/3/
+< HTTP 204 No Content
+
+> GET /api/v1/internships/3/
+< HTTP 404 Not Found
+{
+  "detail": "No InternshipRequest matches the given query."
+}
+
